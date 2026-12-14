@@ -1,95 +1,75 @@
-# Face Recognition System
+# Face Detection and Expression Analysis
 
-A web-based Face Recognition and Face Detection application built using **face-api.js**, **JavaScript**, **HTML**, and pre-trained deep learning models. The application detects faces from video input and performs facial analysis directly in the browser without requiring a backend server.
+A browser-based computer vision demo built with **face-api.js**. It analyses a sample image, detects multiple faces, estimates facial landmarks, and displays predicted facial expressions on a canvas overlay.
 
-## 🚀 Features
+> **Current scope:** the checked-in application processes a static sample image. It does not currently implement webcam streaming, video processing, identity recognition, or face matching.
 
-- Real-time face detection
-- Facial landmark detection
-- Face expression recognition
-- Face recognition using pre-trained models
-- Browser-based processing
-- Lightweight and easy to deploy
+## Features
 
-## 🛠️ Technologies Used
+- Detect multiple faces in the sample image using Tiny Face Detector.
+- Estimate 68 facial landmarks for detected faces.
+- Predict facial expression categories using the pre-trained expression model.
+- Draw face boxes, landmarks, and expression labels over the image.
+- Run the analysis in the browser without a custom backend.
+
+## Tech stack
 
 - HTML5
-- JavaScript (ES6)
+- JavaScript
 - face-api.js
-- Deep Learning Models
-- GitHub Pages
+- Pre-trained face detection, landmark, and expression models
 
-## 📂 Project Structure
+## How it works
 
-```text
-face-recognisation/
-│
-├── models/
-│   ├── face_expression_model
-│   ├── face_landmark_68_model
-│   ├── face_recognition_model
-│   └── tiny_face_detector_model
-│
-├── face-api.min.js
-├── face.mp4
-├── index.html
-├── script.js
-└── README.md
-```
+1. The page loads `face-api.min.js` and the application script.
+2. The script loads the Tiny Face Detector, 68-point landmark, and expression models from the local `models/` directory.
+3. Once the sample image is available, face-api.js detects faces and estimates landmarks and expressions.
+4. The results are resized to match the displayed image and rendered on a canvas overlay.
 
-## ⚙️ Installation
+## Run locally
 
 1. Clone the repository:
 
-```bash
-git clone https://github.com/ancharishitha7/face-recognisation.git
-```
+   ```bash
+   git clone https://github.com/ancharishitha7/face-recognisation.git
+   cd face-recognisation
+   ```
 
-2. Navigate to the project directory:
+2. Start a local static web server from the project directory. For example, with Python:
 
-```bash
-cd face-recognisation
-```
+   ```bash
+   python -m http.server 8000
+   ```
 
-3. Open `index.html` in your browser or run it using a local server.
+3. Open `http://localhost:8000` in your browser.
 
-## ▶️ Usage
+A local server is recommended so the model files can be loaded correctly. The sample image is hosted externally, so it requires an internet connection.
 
-1. Load the application.
-2. The pre-trained models are loaded automatically.
-3. The video is processed frame by frame.
-4. Detected faces and facial features are displayed in real time.
+## Project files
 
-## 🌐 Live Demo
+- `index.html` — page layout and sample image.
+- `script.js` — model loading, detection, landmark/expression analysis, and canvas rendering.
+- `face-api.min.js` — face-api.js browser library.
+- `models/` — pre-trained model files required by the application.
 
-Enable GitHub Pages and access the project using:
+## Limitations and responsible use
 
-```
-https://ancharishitha7.github.io/face-recognisation/
-```
+- Results depend on image quality, lighting, pose, and the pre-trained models.
+- Expression predictions are model estimates, not reliable evidence of a person's actual emotional state.
+- This demo does not identify people or verify identity.
+- Use images only when you have the right to process them and respect the privacy of people shown.
+- Check and retain the applicable license notices for face-api.js and all model assets when redistributing them.
 
-## 📸 Application Capabilities
+## Future improvements
 
-- Detects human faces from video streams.
-- Identifies facial landmarks such as eyes, nose, and mouth.
-- Recognizes facial expressions.
-- Performs face matching using trained recognition models.
+- Add image upload with clear validation and error handling.
+- Add optional webcam or video input with explicit user permission.
+- Improve responsive canvas sizing and accessibility.
+- Add automated checks for model loading and detection failures.
 
-## 🔮 Future Improvements
-
-- Webcam support
-- Multiple face tracking
-- Attendance management integration
-- Face registration system
-- Database connectivity
-- User authentication
-
-## 👩‍💻 Author
+## Author
 
 **Rishitha Ancha**
 
-GitHub: https://github.com/ancharishitha7
-
-## 📄 License
-
-This project is developed for educational and learning purposes.
+- GitHub: https://github.com/ancharishitha7
+- LinkedIn: https://www.linkedin.com/in/rishitha-ancha-083431315/
